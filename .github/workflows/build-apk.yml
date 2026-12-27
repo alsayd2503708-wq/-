@@ -2,6 +2,8 @@
 name: Build Samira App
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -17,7 +19,12 @@ jobs:
       - name: Extract project
         run: |
           mkdir project
-          unzip alhajja_samira_version2.zip -d project
+          unzip -o alhajja_samira_version2.zip -d project
+
+      - name: Prepare Android
+        run: |
+          cd project
+          flutter create --platforms=android .
 
       - name: Build APK
         run: |
